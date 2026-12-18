@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحبني؟ ❤️ | هدية لصديقك</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #f7f5f2;
+      --coral-text: #d86c6c;
+      --coral-btn: #e07a7a;
+      --coral-btn-hover: #cf6464;
+      --blush-card: #f5dada;
+      --blush-card-hover: #efd0d0;
+      --mint-yes: #63b38d;
+      --mint-yes-hover: #529f7a;
+      --red-no: #e05a47;
+      --red-no-hover: #cc4a38;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      font-family: 'Cairo', 'Nunito', sans-serif;
+      color: #4a3b3b;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-cute {
+      font-family: 'Cairo', 'Fredoka', sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Amiri', 'Alex Brush', cursive;
+    }
+
+    .font-serif-letter {
+      font-family: 'Amiri', 'Cormorant Garamond', serif;
+    }
+
+    @keyframes doodleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .doodle-bob {
+      animation: doodleBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes doodleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-2deg); }
+      50% { transform: translateX(6px) rotate(2deg); }
+      75% { transform: translateX(-4px); }
+    }
+    .shake-now {
+      animation: doodleShake 0.35s ease-in-out;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-95vh) scale(1.3) rotate(18deg); }
+    }
+    .floating-heart {
+      position: fixed;
+      bottom: -24px;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUp 2.8s ease-out forwards;
+    }
+
+    .video-polaroid {
+      background: #ffffff;
+      padding: 12px 12px 32px 12px;
+      border-radius: 4px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .video-polaroid:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(216, 108, 108, 0.18);
+      z-index: 10;
+    }
+
+    .video-letter-paper {
+      background-color: #fbf9f6;
+      background-image:
+        radial-gradient(rgba(216, 108, 108, 0.05) 1px, transparent 0),
+        linear-gradient(to bottom, transparent 35px, rgba(216, 108, 108, 0.14) 36px);
+      background-size: 20px 20px, 100% 36px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.09);
+    }
+
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(224, 122, 122, 0); }
+      50% { box-shadow: 0 0 28px rgba(224, 122, 122, 0.55); }
+    }
+    .energy-complete-glow {
+      animation: softGlow 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative">
+
+  <!-- مدخل ملفات مخفي لرفع الصور -->
+  <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+
+  <!-- طبقة القلوب الطائرة -->
+  <div id="heartsLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <!-- زر إعادة التشغيل -->
+  <button
+    id="restartBtn"
+    onclick="restartExperience()"
+    class="fixed top-4 left-4 z-40 bg-white/85 hover:bg-white text-[#7c7672] border border-[#e5e0da] px-3.5 py-1.5 rounded-md text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
+  >
+    إعادة / Restart
+  </button>
+
+  <!-- زر التخصيص -->
+  <div id="topRightControls" class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button
+      onclick="openEditModal()"
+      class="bg-white/90 hover:bg-white text-[#d86c6c] border border-[#ebd5d5] px-3.5 py-1.5 rounded-full text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1"
+    >
+      <span>✏️</span>
+      <span>تخصيص / Edit</span>
+    </button>
+  </div>
+
+  <!-- زر إظهار التعديل بعد الإخفاء -->
+  <button
+    id="exitShareModeBtn"
+    onclick="toggleShareMode(false)"
+    class="hidden fixed bottom-3 right-3 z-40 bg-white/85 hover:bg-white text-[#d86c6c] border border-[#ebd5d5] px-3 py-1 rounded-full text-[11px] font-bold shadow-xs cursor-pointer"
+  >
+    ✏️ تعديل
+  </button>
+
+  <!-- ========================================================= -->
+  <!-- الشاشة 1: السؤال الرئيسي (مطابقة للفيديو)                 -->
+  <!-- ========================================================= -->
+  <main id="screen1" class="w-full max-w-2xl flex flex-col items-center justify-center text-center py-6 px-4">
+    <div id="catDoodleContainer" class="w-40 h-36 sm:w-44 sm:h-40 mb-2 flex items-center justify-center doodle-bob">
+      <svg id="catSvg" viewBox="0 0 220 190" class="w-full h-full">
+        <path d="M52 44 Q46 54 52 60 Q58 54 52 44 Z" fill="none" stroke="#2b2626" stroke-width="3" stroke-linecap="round"/>
+        <path d="M168 38 Q162 48 168 54 Q174 48 168 38 Z" fill="none" stroke="#2b2626" stroke-width="3" stroke-linecap="round"/>
+        <path d="M178 68 Q174 75 178 80 Q182 75 178 68 Z" fill="none" stroke="#2b2626" stroke-width="2.5" stroke-linecap="round"/>
+
+        <path
+          d="M66 78 L62 42 L92 64 Q110 60 128 64 L158 42 L154 78 Q166 94 164 116 Q160 144 110 144 Q60 144 56 116 Q54 94 66 78 Z"
+          fill="#ffffff"
+          stroke="#2b2626"
+          stroke-width="4.2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+
+        <path d="M70 70 L68 53 L83 64" fill="none" stroke="#2b2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M150 70 L152 53 L137 64" fill="none" stroke="#2b2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <path d="M44 104 L60 106 M42 115 L59 114" stroke="#2b2626" stroke-width="3" stroke-linecap="round"/>
+        <path d="M176 104 L160 106 M178 115 L161 114" stroke="#2b2626" stroke-width="3" stroke-linecap="round"/>
+
+        <g id="catFaceGroup">
+          <path d="M76 96 Q86 88 96 96" fill="none" stroke="#2b2626" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M124 96 Q134 88 144 96" fill="none" stroke="#2b2626" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M80 99 L78 134 M92 99 L90 134" stroke="#6baed6" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M128 99 L130 134 M140 99 L142 134" stroke="#6baed6" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M101 116 Q105 111 110 116 Q115 111 119 116" fill="none" stroke="#2b2626" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M68 134 Q68 114 82 114 Q94 114 94 134" fill="#ffffff" stroke="#2b2626" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M126 134 Q126 114 138 114 Q152 114 152 134" fill="#ffffff" stroke="#2b2626" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1
+      id="questionText"
+      class="font-cute text-2xl sm:text-4xl font-bold text-[#d86c6c] mb-7 tracking-wide transition-all duration-200"
+    >
+      تحبني؟ ❤️
+    </h1>
+
+    <div id="yesNoContainer" class="flex flex-wrap items-center justify-center gap-5 w-full min-h-[110px]">
+      <button
+        id="yesBtn"
+        onclick="handleYesClick()"
+        style="font-size: 20px; padding: 14px 38px;"
+        class="bg-[#63b38d] hover:bg-[#529f7a] text-white font-cute font-bold rounded-xl shadow-md transition-all duration-200 active:scale-95 cursor-pointer tracking-wider"
+      >
+        إيه
+      </button>
+
+      <button
+        id="noBtn"
+        onclick="handleNoClick()"
+        style="font-size: 20px; padding: 14px 38px;"
+        class="bg-[#e05a47] hover:bg-[#cc4a38] text-white font-cute font-bold rounded-xl shadow-md transition-all duration-200 active:scale-95 cursor-pointer tracking-wider"
+      >
+        لا
+      </button>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- الشاشة 2: اختيار الهدية (3 هدايا وردية)                   -->
+  <!-- ========================================================= -->
+  <section id="screen2" class="hidden w-full max-w-3xl flex-col items-center justify-center text-center py-6 px-4">
+    <h2 id="knewYouSaidYesTitle" class="font-cute text-2xl sm:text-4xl font-bold text-[#d86c6c] mb-2">
+      كنت عارف إنك بتقول إيه ❤️
+    </h2>
+
+    <div class="w-40 h-36 sm:w-44 sm:h-40 mb-5 flex items-center justify-center doodle-bob">
+      <svg viewBox="0 0 220 190" class="w-full h-full">
+        <path d="M46 58 L49 66 L57 69 L49 72 L46 80 L43 72 L35 69 L43 66 Z" fill="#e07a7a"/>
+        <path d="M174 44 L176 50 L182 52 L176 54 L174 60 L172 54 L166 52 L172 50 Z" fill="#e07a7a"/>
+        <path
+          d="M66 74 L62 38 L92 60 Q110 56 128 60 L158 38 L154 74 Q166 92 164 118 Q162 152 110 152 Q58 152 56 118 Q54 92 66 74 Z"
+          fill="#ffffff"
+          stroke="#2b2626"
+          stroke-width="4.2"
+          stroke-linejoin="round"
+        />
+        <path d="M78 88 Q86 80 94 88" fill="none" stroke="#2b2626" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M126 88 Q134 80 142 88" fill="none" stroke="#2b2626" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M103 95 Q107 101 110 96 Q113 101 117 95" fill="none" stroke="#2b2626" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="75" cy="98" rx="8" ry="4.5" fill="#f29b9b" opacity="0.8"/>
+        <ellipse cx="145" cy="98" rx="8" ry="4.5" fill="#f29b9b" opacity="0.8"/>
+        <path
+          d="M110 156 C110 156 72 132 72 108 C72 95 83 87 95 87 C103 87 108 92 110 97 C112 92 117 87 125 87 C137 87 148 95 148 108 C148 132 110 156 110 156 Z"
+          fill="#e88a8a"
+          stroke="#2b2626"
+          stroke-width="3.8"
+          stroke-linejoin="round"
+        />
+        <ellipse cx="76" cy="122" rx="11" ry="8" fill="#ffffff" stroke="#2b2626" stroke-width="3.5" transform="rotate(-15 76 122)"/>
+        <ellipse cx="144" cy="122" rx="11" ry="8" fill="#ffffff" stroke="#2b2626" stroke-width="3.5" transform="rotate(15 144 122)"/>
+      </svg>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 w-full max-w-2xl">
+      <button
+        onclick="openGiftScreen(1)"
+        class="group bg-[#f5dada] hover:bg-[#efd0d0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1 active:scale-95 flex flex-col items-center cursor-pointer border border-[#ecc4c4]"
+      >
+        <div class="w-24 h-24 mb-3 transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <rect x="26" y="54" width="68" height="48" rx="6" fill="#f9e6e6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="21" y="40" width="78" height="16" rx="5" fill="#fff6f6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="53" y="40" width="14" height="62" fill="#e89898"/>
+            <path d="M60 40 C42 20, 26 35, 48 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M60 40 C78 20, 94 35, 72 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M74 62 C74 57, 81 57, 81 62 C81 57, 88 57, 88 62 C88 69, 81 74, 81 74 C81 74, 74 69, 74 62 Z" fill="#e07a7a"/>
+          </svg>
+        </div>
+        <span class="font-cute font-bold text-base sm:text-lg text-[#c95b5b] tracking-wide">GIFT 1</span>
+      </button>
+
+      <button
+        onclick="openGiftScreen(2)"
+        class="group bg-[#f5dada] hover:bg-[#efd0d0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1 active:scale-95 flex flex-col items-center cursor-pointer border border-[#ecc4c4]"
+      >
+        <div class="w-24 h-24 mb-3 transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <rect x="26" y="54" width="68" height="48" rx="6" fill="#f9e6e6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="21" y="40" width="78" height="16" rx="5" fill="#fff6f6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="53" y="40" width="14" height="62" fill="#e89898"/>
+            <path d="M60 40 C42 20, 26 35, 48 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M60 40 C78 20, 94 35, 72 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M74 62 C74 57, 81 57, 81 62 C81 57, 88 57, 88 62 C88 69, 81 74, 81 74 C81 74, 74 69, 74 62 Z" fill="#e07a7a"/>
+          </svg>
+        </div>
+        <span class="font-cute font-bold text-base sm:text-lg text-[#c95b5b] tracking-wide">GIFT 2</span>
+      </button>
+
+      <button
+        onclick="openGiftScreen(3)"
+        class="group bg-[#f5dada] hover:bg-[#efd0d0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1 active:scale-95 flex flex-col items-center cursor-pointer border border-[#ecc4c4]"
+      >
+        <div class="w-24 h-24 mb-3 transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <rect x="26" y="54" width="68" height="48" rx="6" fill="#f9e6e6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="21" y="40" width="78" height="16" rx="5" fill="#fff6f6" stroke="#d86c6c" stroke-width="3"/>
+            <rect x="53" y="40" width="14" height="62" fill="#e89898"/>
+            <path d="M60 40 C42 20, 26 35, 48 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M60 40 C78 20, 94 35, 72 40 Z" fill="#f2b2b2" stroke="#d86c6c" stroke-width="2.5"/>
+            <path d="M74 62 C74 57, 81 57, 81 62 C81 57, 88 57, 88 62 C88 69, 81 74, 81 74 C81 74, 74 69, 74 62 Z" fill="#e07a7a"/>
+          </svg>
+        </div>
+        <span class="font-cute font-bold text-base sm:text-lg text-[#c95b5b] tracking-wide">GIFT 3</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- الهدية 1: صورتين بولارويد فقط بدون أي كلام تحتها          -->
+  <!-- ========================================================= -->
+  <section id="giftScreen1" class="hidden w-full max-w-3xl flex-col items-center justify-center py-6 px-4">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-10 my-4">
+      <div
+        onclick="triggerUpload('photo1')"
+        class="video-polaroid w-64 sm:w-72 transform -rotate-3 cursor-pointer relative group"
+      >
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#ebd2cc]/85 transform rotate-1 shadow-xs pointer-events-none"></div>
+        <div class="w-full h-64 sm:h-72 bg-[#f3efe9] overflow-hidden relative">
+          <img id="displayPhoto1" src="" alt="Photo 1" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+            📷 تغيير الصورة
+          </div>
+        </div>
+      </div>
+
+      <div
+        onclick="triggerUpload('photo2')"
+        class="video-polaroid w-64 sm:w-72 transform rotate-3 cursor-pointer relative group"
+      >
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#ebd2cc]/85 transform -rotate-2 shadow-xs pointer-events-none"></div>
+        <div class="w-full h-64 sm:h-72 bg-[#f3efe9] overflow-hidden relative">
+          <img id="displayPhoto2" src="" alt="Photo 2" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold">
+            📷 تغيير الصورة
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      onclick="returnToGiftHub()"
+      class="go-back-btn mt-8 bg-[#e07a7a] hover:bg-[#cf6464] text-white font-cute font-bold text-base px-9 py-2.5 rounded-full shadow-md transition active:scale-95 cursor-pointer"
+    >
+      رجوع
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- الهدية 2: مقياس طاقة الصداقة التفاعلي                     -->
+  <!-- ========================================================= -->
+  <section id="giftScreen2" class="hidden w-full max-w-2xl flex-col items-center justify-center py-6 px-4">
+    <h3 id="energyHeaderTitle" class="font-cute text-xl sm:text-2xl font-bold text-[#d86c6c] mb-4 text-center">
+      مقياس طاقة حب 💙💜
+    </h3>
+
+    <div id="energyPinkCard" class="w-full max-w-lg bg-[#f5dada] border border-[#ecc4c4] rounded-3xl p-6 sm:p-8 shadow-md flex flex-col items-center text-center transition-all duration-300">
+      <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 200 185" class="w-full h-full drop-shadow-xs">
+          <defs>
+            <clipPath id="videoHeartClip">
+              <path d="M100 172 C100 172 18 122 18 62 C18 32 42 12 68 12 C84 12 95 21 100 31 C105 21 116 12 132 12 C158 12 182 32 182 62 C182 122 100 172 100 172 Z" />
+            </clipPath>
+          </defs>
+          <path
+            d="M100 172 C100 172 18 122 18 62 C18 32 42 12 68 12 C84 12 95 21 100 31 C105 21 116 12 132 12 C158 12 182 32 182 62 C182 122 100 172 100 172 Z"
+            fill="#fff8f8"
+            stroke="#d86c6c"
+            stroke-width="6"
+            stroke-linejoin="round"
+          />
+          <g clip-path="url(#videoHeartClip)">
+            <rect
+              id="heartFillRect"
+              x="0"
+              y="185"
+              width="200"
+              height="185"
+              fill="#e07a7a"
+              style="transition: y 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);"
+            />
+          </g>
+          <path
+            d="M100 172 C100 172 18 122 18 62 C18 32 42 12 68 12 C84 12 95 21 100 31 C105 21 116 12 132 12 C158 12 182 32 182 62 C182 122 100 172 100 172 Z"
+            fill="none"
+            stroke="#d86c6c"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span id="energyPercentDisplay" class="absolute font-cute text-2xl sm:text-3xl font-bold text-[#6e3b3b]">
+          0%
+        </span>
+      </div>
+
+      <div class="w-full max-w-xs h-3.5 bg-[#fff8f8] rounded-full overflow-hidden border border-[#e5b8b8] mb-4">
+        <div
+          id="energyBarFill"
+          class="h-full bg-[#d86c6c] rounded-full transition-all duration-300"
+          style="width: 0%;"
+        ></div>
+      </div>
+
+      <p id="energyStatusMessage" class="font-cute text-base sm:text-lg font-bold text-[#b85252] min-h-[28px] mb-5">
+        اضغط عشان تشحن طاقة صداقتنا! 🔋
+      </p>
+
+      <div class="flex items-center justify-center gap-3">
+        <button
+          id="chargeBtn"
+          onclick="incrementEnergy()"
+          class="bg-[#e07a7a] hover:bg-[#cf6464] text-white font-cute font-bold text-base px-7 py-3 rounded-full shadow-sm transition active:scale-95 cursor-pointer"
+        >
+          اشحن طاقتنا ⚡
+        </button>
+
+        <button
+          id="resetEnergyIconBtn"
+          onclick="resetEnergy()"
+          class="hidden bg-white/85 hover:bg-white text-[#d86c6c] border border-[#e5b8b8] font-cute font-bold text-sm px-4 py-3 rounded-full shadow-xs transition active:scale-95 cursor-pointer"
+        >
+          🔄 مرة ثانية
+        </button>
+      </div>
+    </div>
+
+    <button
+      onclick="returnToGiftHub()"
+      class="go-back-btn mt-7 bg-[#e07a7a] hover:bg-[#cf6464] text-white font-cute font-bold text-base px-9 py-2.5 rounded-full shadow-md transition active:scale-95 cursor-pointer"
+    >
+      رجوع
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- الهدية 3: الرسالة الورقية مع علامات القبلات الحمراء       -->
+  <!-- ========================================================= -->
+  <section id="giftScreen3" class="hidden w-full max-w-2xl flex-col items-center justify-center py-6 px-4">
+    <div class="relative w-full max-w-xl my-2">
+      <svg viewBox="0 0 80 50" class="w-16 h-11 absolute -top-4 -right-3 transform rotate-12 pointer-events-none opacity-85 z-0">
+        <path d="M10 26 Q25 12 40 20 Q55 12 70 26 Q55 24 40 26 Q25 24 10 26 Z" fill="#d94e5d"/>
+        <path d="M12 28 Q40 44 68 28 Q52 33 40 31 Q28 33 12 28 Z" fill="#c93b4b"/>
+      </svg>
+
+      <svg viewBox="0 0 80 50" class="w-16 h-11 absolute -bottom-4 -left-3 transform -rotate-12 pointer-events-none opacity-85 z-0">
+        <path d="M10 26 Q25 12 40 20 Q55 12 70 26 Q55 24 40 26 Q25 24 10 26 Z" fill="#d94e5d"/>
+        <path d="M12 28 Q40 44 68 28 Q52 33 40 31 Q28 33 12 28 Z" fill="#c93b4b"/>
+      </svg>
+
+      <div class="relative z-10 video-letter-paper rounded-md p-7 sm:p-10 border border-[#ebe4dc]">
+        <h3 id="letterHeadingDisplay" class="font-script text-3xl sm:text-5xl text-[#d86c6c] mb-5 leading-tight">
+          To my (A)
+        </h3>
+
+        <div
+          id="letterContentDisplay"
+          class="font-serif-letter text-lg sm:text-xl text-[#4a3b3b] leading-relaxed whitespace-pre-line"
+        ></div>
+
+        <p id="letterSignatureDisplay" class="font-script text-3xl sm:text-4xl text-[#d86c6c] text-left mt-6">
+          💙💜😽
+        </p>
+      </div>
+    </div>
+
+    <button
+      onclick="returnToGiftHub()"
+      class="go-back-btn mt-7 bg-[#e07a7a] hover:bg-[#cf6464] text-white font-cute font-bold text-base px-9 py-2.5 rounded-full shadow-md transition active:scale-95 cursor-pointer"
+    >
+      رجوع
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- نافذة التخصيص                                             -->
+  <!-- ========================================================= -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#faf8f5] w-full max-w-lg max-h-[90vh] rounded-2xl shadow-2xl border border-[#ebd5d5] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#f5dada] border-b border-[#ecc4c4] flex items-center justify-between">
+        <h4 class="font-cute font-bold text-base sm:text-lg text-[#b85252]">
+          ✏️ تخصيص الهدية
+        </h4>
+        <button onclick="closeEditModal()" class="text-[#b85252] hover:text-[#8f3838] font-bold text-lg px-2 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-right" dir="auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-[#ebd5d5]">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-[#b85252]">اللغة:</span>
+            <button onclick="applyLanguagePreset('ar')" class="px-3 py-1 rounded-full bg-[#f5dada] text-[#b85252] text-xs font-bold hover:bg-[#efd0d0] cursor-pointer">عربي (مذكر)</button>
+            <button onclick="applyLanguagePreset('en')" class="px-3 py-1 rounded-full bg-[#f5dada] text-[#b85252] text-xs font-bold hover:bg-[#efd0d0] cursor-pointer">English</button>
+          </div>
+          <button onclick="toggleShareMode(true)" class="bg-[#e07a7a] text-white px-3 py-1 rounded-full text-xs font-bold cursor-pointer">
+            👁️ إخفاء زر التعديل
+          </button>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-xl border border-[#ebd5d5] space-y-2">
+          <label class="block font-bold text-[#b85252]">صور الهدية رقم 1 (صورتين فقط):</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="triggerUpload('photo1')" class="p-3 rounded-xl border-2 border-dashed border-[#e5b8b8] hover:bg-[#f5dada]/40 text-[#b85252] font-bold text-xs cursor-pointer">
+              📷 رفع الصورة 1
+            </button>
+            <button type="button" onclick="triggerUpload('photo2')" class="p-3 rounded-xl border-2 border-dashed border-[#e5b8b8] hover:bg-[#f5dada]/40 text-[#b85252] font-bold text-xs cursor-pointer">
+              📷 رفع الصورة 2
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block font-bold text-[#6e3b3b]">عنوان مقياس الطاقة (الهدية 2):</label>
+          <input id="editEnergyTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-[#ebd5d5] bg-white focus:outline-none focus:border-[#d86c6c]" />
+          <label class="block font-bold text-[#6e3b3b]">رسالة اكتمال الشحن 100%:</label>
+          <input id="editEnergyDoneMsg" type="text" class="w-full px-3 py-2 rounded-xl border border-[#ebd5d5] bg-white focus:outline-none focus:border-[#d86c6c]" />
+        </div>
+
+        <div class="space-y-2">
+          <label class="block font-bold text-[#6e3b3b]">عنوان الرسالة (الهدية 3):</label>
+          <input id="editLetterHeading" type="text" class="w-full px-3 py-2 rounded-xl border border-[#ebd5d5] bg-white focus:outline-none focus:border-[#d86c6c]" />
+          <label class="block font-bold text-[#6e3b3b]">نص الرسالة:</label>
+          <textarea id="editLetterContent" rows="4" class="w-full px-3 py-2 rounded-xl border border-[#ebd5d5] bg-white focus:outline-none focus:border-[#d86c6c]"></textarea>
+          <label class="block font-bold text-[#6e3b3b]">التوقيع:</label>
+          <input id="editLetterSignature" type="text" class="w-full px-3 py-2 rounded-xl border border-[#ebd5d5] bg-white focus:outline-none focus:border-[#d86c6c]" />
+        </div>
+
+        <div class="pt-3 border-t border-[#ebd5d5] flex items-center justify-between">
+          <button onclick="resetAllData()" class="text-xs text-[#d86c6c] hover:underline cursor-pointer">
+            إعادة الضبط
+          </button>
+          <button onclick="saveEdits()" class="bg-[#63b38d] hover:bg-[#529f7a] text-white font-bold px-6 py-2 rounded-full shadow-sm cursor-pointer">
+            حفظ ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. البيانات الافتراضية والصور
+    // =========================================================
+    function makeAestheticPolaroidPlaceholder(bg, icon) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+        <rect width="320" height="320" fill="${bg}"/>
+        <path d="M0 245 Q85 205 170 242 T320 228 L320 320 L0 320 Z" fill="#cde0c9"/>
+        <path d="M0 268 Q125 235 235 268 T320 258 L320 320 L0 320 Z" fill="#b7d1b2"/>
+        <circle cx="242" cy="78" r="24" fill="#fff7e6" opacity="0.9"/>
+        <text x="160" y="165" font-size="38" fill="#5e4b4b" font-family="sans-serif" text-anchor="middle">${icon}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_IMAGES = {
+      photo1: "./3693.jpg",
+      photo2: "./3692.jpg"
+    };
+
+    const VIDEO_NO_PHRASES_EN = [
+      "Do you love me? ❤️",
+      "Wait... are you sure? 🥺",
+      "nah that's not right...",
+      "try again 😭",
+      "be serious...",
+      "okay now you're just playing...",
+      "okay last chance..."
+    ];
+
+    const VIDEO_NO_PHRASES_AR = [
+      "تحبني؟ ❤️",
+      "لحظة... متأكد؟ 🥺",
+      "لا أكيد بالغلط...",
+      "حاول مرة ثانية 😭",
+      "خليك جدي...",
+      "خلاص عاد لا تلعب...",
+      "آخر فرصة لك..."
+    ];
+
+    const LANGUAGE_DATA = {
+      en: {
+        lang: "en",
+        dir: "ltr",
+        phrases: VIDEO_NO_PHRASES_EN,
+        yesLabel: "YES",
+        noLabel: "NO",
+        knewTitle: "I knew you'd say yes ❤️",
+        energyTitle: "Friendship Energy Meter ⚡❤️",
+        energyStart: "Tap to charge our bestie energy! 🔋",
+        energySteps: {
+          25: "25% Just getting started! 💓",
+          50: "50% Laughs & talks recharge my soul! ✨",
+          75: "75% Almost at full power! 🔥",
+          100: "100% Our friendship energy never runs out! ❤️✨"
+        },
+        chargeBtn: "Charge Our Energy ⚡",
+        resetEnergyBtn: "🔄 Again",
+        letterHeading: "Happy Friendship Day, My Bestie",
+        letterContent: "I just wanted to let you know how grateful I am to have you in my life. From the moment we became friends, everything felt warmer, kinder, and more meaningful. You make ordinary moments feel special just by being you.\n\nBeing with you feels like home. In the quiet moments and the loud ones, in laughter and in silence, I find comfort in you. You make me feel understood, supported, and deeply loved, and that is something I will never take for granted.",
+        letterSignature: "Forever yours ❤️",
+        goBack: "Go back"
+      },
+      ar: {
+        lang: "ar",
+        dir: "rtl",
+        phrases: VIDEO_NO_PHRASES_AR,
+        yesLabel: "إيه",
+        noLabel: "لا",
+        knewTitle: "كنت عارف إنك بتقول إيه ❤️",
+        energyTitle: "مقياس طاقة حب 💙💜",
+        energyStart: "اضغط عشان تشحن طاقة حبنا! 🔋",
+        energySteps: {
+          25: "25% بداية الشحن اللطيف! 💓",
+          50: "50% ضحكاتنا وسوالفنا تشحن القلب! ✨",
+          75: "75% قربنا نوصل للفل! 🔥",
+          100: "100% طاقة حبنا ما تخلص أبداً! 💙💜✨"
+        },
+        chargeBtn: "اشحن طاقتنا ⚡",
+        resetEnergyBtn: "🔄 مرة ثانية",
+        letterHeading: "To my (A)",
+        letterContent: "امم بس حبيت أسوي لك هذا الشيء البسيط عشان أقول لك قد إيش أنا احبك و فرحانه بوجودك في حياتي. من يوم عرفنا بعض  وكل شيء صار  حلو  و مهما اللي يصير بينا من مشاكل او زعل و كذا راح احبك مهما كان و حبي لك ماراح يتغير .",
+        letterSignature: "💙💜😽",
+        goBack: "رجوع"
+      }
+    };
+
+    const STORAGE_KEY = "bestie_video_gift_v7";
+    let appState = {
+      lang: "ar",
+      photo1: DEFAULT_IMAGES.photo1,
+      photo2: DEFAULT_IMAGES.photo2,
+      energyTitle: LANGUAGE_DATA.ar.energyTitle,
+      energyDoneMsg: LANGUAGE_DATA.ar.energySteps[100],
+      letterHeading: LANGUAGE_DATA.ar.letterHeading,
+      letterContent: LANGUAGE_DATA.ar.letterContent,
+      letterSignature: LANGUAGE_DATA.ar.letterSignature
+    };
+
+    let noClickCount = 0;
+    let energyLevel = 0;
+    let currentUploadTarget = null;
+
+    // تحميل البيانات المحفوظة بأمان
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Could not load saved data:", e);
+      }
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save data:", e);
+      }
+    }
+
+    // =========================================================
+    // 2. تحديث واجهة التطبيق
+    // =========================================================
+    function renderAppUI() {
+      const langPack = LANGUAGE_DATA[appState.lang] || LANGUAGE_DATA.ar;
+      document.documentElement.lang = langPack.lang;
+      document.documentElement.dir = langPack.dir;
+
+      // الشاشة 1
+      const qEl = document.getElementById("questionText");
+      if (qEl) {
+        const idx = Math.min(noClickCount, langPack.phrases.length - 1);
+        qEl.textContent = langPack.phrases[idx];
+      }
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      if (yesBtn) yesBtn.textContent = langPack.yesLabel;
+      if (noBtn) noBtn.textContent = langPack.noLabel;
+
+      // الشاشة 2
+      const knewTitle = document.getElementById("knewYouSaidYesTitle");
+      if (knewTitle) knewTitle.textContent = langPack.knewTitle;
+
+      // أزرار الرجوع
+      document.querySelectorAll(".go-back-btn").forEach((btn) => {
+        btn.textContent = langPack.goBack;
+      });
+
+      // الهدية 1: الصورتين
+      const img1 = document.getElementById("displayPhoto1");
+      const img2 = document.getElementById("displayPhoto2");
+      if (img1) {
+        img1.onerror = function () {
+          this.onerror = null;
+          this.src = makeAestheticPolaroidPlaceholder("#e5eff5", "اضغط هنا");
+        };
+        img1.src = appState.photo1 || DEFAULT_IMAGES.photo1;
+      }
+      if (img2) {
+        img2.onerror = function () {
+          this.onerror = null;
+          this.src = makeAestheticPolaroidPlaceholder("#f5e8eb", "اضغط هنا");
+        };
+        img2.src = appState.photo2 || DEFAULT_IMAGES.photo2;
+      }
+
+      // الهدية 2: مقياس الطاقة
+      const eTitle = document.getElementById("energyHeaderTitle");
+      if (eTitle) eTitle.textContent = appState.energyTitle || langPack.energyTitle;
+      const cBtn = document.getElementById("chargeBtn");
+      if (cBtn) cBtn.textContent = langPack.chargeBtn;
+      const rBtn = document.getElementById("resetEnergyIconBtn");
+      if (rBtn) rBtn.textContent = langPack.resetEnergyBtn;
+      updateEnergyUI();
+
+      // الهدية 3: الرسالة
+      const lHeading = document.getElementById("letterHeadingDisplay");
+      const lContent = document.getElementById("letterContentDisplay");
+      const lSig = document.getElementById("letterSignatureDisplay");
+      if (lHeading) lHeading.textContent = appState.letterHeading || langPack.letterHeading;
+      if (lContent) lContent.textContent = appState.letterContent || langPack.letterContent;
+      if (lSig) lSig.textContent = appState.letterSignature || langPack.letterSignature;
+    }
+
+    // =========================================================
+    // 3. التنقل بين الشاشات
+    // =========================================================
+    function showOnlyScreen(screenId) {
+      const ids = ["screen1", "screen2", "giftScreen1", "giftScreen2", "giftScreen3"];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === screenId) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        } else {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+    }
+
+    function handleNoClick() {
+      const langPack = LANGUAGE_DATA[appState.lang] || LANGUAGE_DATA.ar;
+      noClickCount++;
+      const idx = Math.min(noClickCount, langPack.phrases.length - 1);
+      const qEl = document.getElementById("questionText");
+      if (qEl) qEl.textContent = langPack.phrases[idx];
+
+      // هزّ القطة اللطيفة
+      const cat = document.getElementById("catDoodleContainer");
+      if (cat) {
+        cat.classList.remove("shake-now");
+        void cat.offsetWidth;
+        cat.classList.add("shake-now");
+      }
+
+      // تكبير زر إيه وتصغير زر لا
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      if (yesBtn) {
+        const newSize = Math.min(20 + noClickCount * 12, 82);
+        const padX = Math.min(38 + noClickCount * 18, 120);
+        const padY = Math.min(14 + noClickCount * 8, 52);
+        yesBtn.style.fontSize = newSize + "px";
+        yesBtn.style.padding = `${padY}px ${padX}px`;
+      }
+      if (noBtn) {
+        const noSize = Math.max(20 - noClickCount * 2, 11);
+        const noScale = Math.max(1 - noClickCount * 0.1, 0.55);
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.transform = `scale(${noScale})`;
+        if (noClickCount >= 6) {
+          noBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    function handleYesClick() {
+      burstHearts(18);
+      showOnlyScreen("screen2");
+    }
+
+    function openGiftScreen(num) {
+      if (num === 1) showOnlyScreen("giftScreen1");
+      if (num === 2) showOnlyScreen("giftScreen2");
+      if (num === 3) showOnlyScreen("giftScreen3");
+    }
+
+    function returnToGiftHub() {
+      showOnlyScreen("screen2");
+    }
+
+    function restartExperience() {
+      noClickCount = 0;
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      if (yesBtn) {
+        yesBtn.style.fontSize = "20px";
+        yesBtn.style.padding = "14px 38px";
+      }
+      if (noBtn) {
+        noBtn.style.fontSize = "20px";
+        noBtn.style.transform = "scale(1)";
+        noBtn.classList.remove("hidden");
+      }
+      resetEnergy();
+      renderAppUI();
+      showOnlyScreen("screen1");
+    }
+
+    // =========================================================
+    // 4. مقياس طاقة الصداقة (الهدية 2)
+    // =========================================================
+    function incrementEnergy() {
+      if (energyLevel >= 100) return;
+      energyLevel = Math.min(energyLevel + 25, 100);
+      updateEnergyUI();
+      if (energyLevel === 100) {
+        burstHearts(24);
+      } else {
+        burstHearts(5);
+      }
+    }
+
+    function resetEnergy() {
+      energyLevel = 0;
+      updateEnergyUI();
+    }
+
+    function updateEnergyUI() {
+      const langPack = LANGUAGE_DATA[appState.lang] || LANGUAGE_DATA.ar;
+      const pctEl = document.getElementById("energyPercentDisplay");
+      const barEl = document.getElementById("energyBarFill");
+      const rectEl = document.getElementById("heartFillRect");
+      const msgEl = document.getElementById("energyStatusMessage");
+      const cardEl = document.getElementById("energyPinkCard");
+      const chargeBtn = document.getElementById("chargeBtn");
+      const resetBtn = document.getElementById("resetEnergyIconBtn");
+
+      if (pctEl) pctEl.textContent = energyLevel + "%";
+      if (barEl) barEl.style.width = energyLevel + "%";
+      if (rectEl) rectEl.setAttribute("y", String(185 - (energyLevel / 100) * 185));
+
+      if (msgEl) {
+        if (energyLevel === 0) msgEl.textContent = langPack.energyStart;
+        else if (energyLevel === 100) msgEl.textContent = appState.energyDoneMsg || langPack.energySteps[100];
+        else msgEl.textContent = langPack.energySteps[energyLevel] || "";
+      }
+
+      if (cardEl) {
+        if (energyLevel === 100) cardEl.classList.add("energy-complete-glow");
+        else cardEl.classList.remove("energy-complete-glow");
+      }
+
+      if (chargeBtn && resetBtn) {
+        if (energyLevel >= 100) {
+          chargeBtn.classList.add("hidden");
+          resetBtn.classList.remove("hidden");
+        } else {
+          chargeBtn.classList.remove("hidden");
+          resetBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    // =========================================================
+    // 5. رفع الصور للهدية 1
+    // =========================================================
+    function triggerUpload(target) {
+      currentUploadTarget = target;
+      const input = document.getElementById("photoFileInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    document.getElementById("photoFileInput").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !currentUploadTarget) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        appState[currentUploadTarget] = evt.target.result;
+        persistData();
+        renderAppUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================
+    // 6. القلوب الطائرة
+    // =========================================================
+    function burstHearts(count) {
+      const layer = document.getElementById("heartsLayer");
+      if (!layer) return;
+      const icons = ["❤️", "💖", "💗", "✨", "💕"];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-heart text-2xl";
+        span.textContent = icons[Math.floor(Math.random() * icons.length)];
+        span.style.left = Math.random() * 92 + 4 + "vw";
+        span.style.animationDelay = Math.random() * 0.5 + "s";
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 3300);
+      }
+    }
+
+    // =========================================================
+    // 7. نافذة التخصيص
+    // =========================================================
+    function openEditModal() {
+      const langPack = LANGUAGE_DATA[appState.lang] || LANGUAGE_DATA.ar;
+      document.getElementById("editEnergyTitle").value = appState.energyTitle || langPack.energyTitle;
+      document.getElementById("editEnergyDoneMsg").value = appState.energyDoneMsg || langPack.energySteps[100];
+      document.getElementById("editLetterHeading").value = appState.letterHeading || langPack.letterHeading;
+      document.getElementById("editLetterContent").value = appState.letterContent || langPack.letterContent;
+      document.getElementById("editLetterSignature").value = appState.letterSignature || langPack.letterSignature;
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.add("hidden");
+    }
+
+    function saveEdits() {
+      appState.energyTitle = document.getElementById("editEnergyTitle").value.trim();
+      appState.energyDoneMsg = document.getElementById("editEnergyDoneMsg").value.trim();
+      appState.letterHeading = document.getElementById("editLetterHeading").value.trim();
+      appState.letterContent = document.getElementById("editLetterContent").value;
+      appState.letterSignature = document.getElementById("editLetterSignature").value.trim();
+      persistData();
+      renderAppUI();
+      closeEditModal();
+    }
+
+    function applyLanguagePreset(lang) {
+      const pack = LANGUAGE_DATA[lang] || LANGUAGE_DATA.ar;
+      appState.lang = pack.lang;
+      appState.energyTitle = pack.energyTitle;
+      appState.energyDoneMsg = pack.energySteps[100];
+      appState.letterHeading = pack.letterHeading;
+      appState.letterContent = pack.letterContent;
+      appState.letterSignature = pack.letterSignature;
+      persistData();
+      openEditModal();
+      renderAppUI();
+    }
+
+    function toggleShareMode(hide) {
+      const topControls = document.getElementById("topRightControls");
+      const exitBtn = document.getElementById("exitShareModeBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      if (hide) {
+        if (topControls) topControls.classList.add("hidden");
+        if (restartBtn) restartBtn.classList.add("hidden");
+        if (exitBtn) exitBtn.classList.remove("hidden");
+        closeEditModal();
+      } else {
+        if (topControls) topControls.classList.remove("hidden");
+        if (restartBtn) restartBtn.classList.remove("hidden");
+        if (exitBtn) exitBtn.classList.add("hidden");
+      }
+    }
+
+    function resetAllData() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = {
+        lang: "ar",
+        photo1: DEFAULT_IMAGES.photo1,
+        photo2: DEFAULT_IMAGES.photo2,
+        energyTitle: LANGUAGE_DATA.ar.energyTitle,
+        energyDoneMsg: LANGUAGE_DATA.ar.energySteps[100],
+        letterHeading: LANGUAGE_DATA.ar.letterHeading,
+        letterContent: LANGUAGE_DATA.ar.letterContent,
+        letterSignature: LANGUAGE_DATA.ar.letterSignature
+      };
+      openEditModal();
+      renderAppUI();
+    }
+
+    // تشغيل التطبيق عند فتح الصفحة
+    loadSavedData();
+    renderAppUI();
+    showOnlyScreen("screen1");
+  </script>
+</body>
+</html>
